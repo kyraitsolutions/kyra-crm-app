@@ -8,12 +8,15 @@ import IntegrationScreen from "../screens/IntegrationScreen";
 import { useAppSelector } from "../hooks";
 import LeadFormScreen from "../screens/LeadFormScreen";
 import CreateLeadFormScreen from "../screens/CreateLeadFormScreen";
+import OnboardingScreen from "../screens/OnboardingScreen";
+import { RootStackParamList } from "./AppNavigator";
+import ClientDetailsScreen from "../screens/ClientDetailsScreen";
 
-const Stack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function AppNavigator() {
   const user = useAppSelector((s) => s.auth.user);
-
+  const isOnboarded = false;
 
   const DarkTheme = {
     ...DefaultTheme,
@@ -22,13 +25,12 @@ export default function AppNavigator() {
       ...DefaultTheme.colors,
       primary: "#72e3ad",
       background: "#111827", // 👈 critical
-      card: "#111827",       // 👈 header/transition layer
+      card: "#111827", // 👈 header/transition layer
       text: "#F9FAFB",
       border: "#1F2937",
       notification: "#72e3ad",
     },
   };
-
 
   return (
     <NavigationContainer theme={DarkTheme}>
@@ -39,22 +41,81 @@ export default function AppNavigator() {
           contentStyle: { backgroundColor: "#111827" },
         }}
       >
-        {/* 🔒 Auth flow */}
+        {/* Auth flow */}
         {!user ? (
           <Stack.Screen name="Login" component={LoginScreen} />
-        ) : (
-          <>
-            {/* 🌿 Main App with Bottom Tabs */}
-            <Stack.Screen name="Main" component={BottomTabs} />
+        ) : !isOnboarded ? (
+          <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+        ) : null}
 
-            {/* 🔐 Private internal pages (not in BottomTabs) */}
-            <Stack.Screen name="EditProfile" component={EditProfileScreen} />
-            <Stack.Screen name="IntegrationScreen" component={IntegrationScreen} />
-            <Stack.Screen name="LeadFormScreen" component={LeadFormScreen} />
-            <Stack.Screen name="CreateLeadFormScreen" component={CreateLeadFormScreen} />
-          </>
-        )}
+        {/* Always register Main so reset() can work */}
+        <Stack.Screen name="Main" component={BottomTabs} />
+
+        {/* Other screens */}
+        <Stack.Screen name="EditProfile" component={EditProfileScreen} />
+        <Stack.Screen name="IntegrationScreen" component={IntegrationScreen} />
+        <Stack.Screen name="LeadFormScreen" component={LeadFormScreen} />
+        <Stack.Screen
+          name="CreateLeadFormScreen"
+          component={CreateLeadFormScreen}
+        />
+        <Stack.Screen
+          name="ClientDetailsScreen"
+          component={ClientDetailsScreen}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
+}
+{
+  /* <Stack.Navigator
+        screenOptions={{
+          headerShown: false,
+          animation: "fade",
+          contentStyle: { backgroundColor: "#111827" },
+        }}
+      > */
+}
+{
+  /* 🔐 Auth flow */
+}
+{
+  /* {!user ? (
+          <Stack.Screen name="Login" component={LoginScreen} />
+        ) : !isOnboarded ? ( */
+}
+{
+  /* // 🎯 show onboarding after login */
+}
+{
+  /* <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+        ) : ( */
+}
+{
+  /* <> */
+}
+{
+  /* 🌿 Main App */
+}
+{
+  /* <Stack.Screen name="Main" component={BottomTabs} /> */
+}
+
+{
+  /* 🔒 Private internal pages */
+}
+{
+  /* <Stack.Screen name="EditProfile" component={EditProfileScreen} />
+            <Stack.Screen
+              name="IntegrationScreen"
+              component={IntegrationScreen}
+            />
+            <Stack.Screen name="LeadFormScreen" component={LeadFormScreen} />
+            <Stack.Screen
+              name="CreateLeadFormScreen"
+              component={CreateLeadFormScreen}
+            />
+          </>
+        )}
+      </Stack.Navigator> */
 }

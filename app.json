@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "kyra-crm",
-    "slug": "kyra-crm",
+    "name": "kyra-crm-app",
+    "slug": "kyra-crm-app",
+    "scheme": "kyraapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -25,6 +26,9 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-web-browser"
+    ]
   }
 }

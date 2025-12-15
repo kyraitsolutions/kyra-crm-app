@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { combineReducers } from "redux";
-import authReducer from "../slice/authSlice";
+import authReducer from "../../features/auth/authSlice";
 
 const rootReducer = combineReducers({
   auth: authReducer,

@@ -9,7 +9,7 @@ import {
     StatusBar,
 } from "react-native";
 import { useAppDispatch } from "../hooks";
-import { setCredentials } from "../redux/slice/authSlice";
+import { setCredentials } from "../features/auth/authSlice";
 
 export default function LoginScreen() {
     const dispatch = useAppDispatch();

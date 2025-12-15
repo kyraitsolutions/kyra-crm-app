@@ -62,7 +62,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#111827" },
+  container: { flex: 1, backgroundColor: "#111827", height: "80%" },
   greeting: { fontSize: 22, fontWeight: "700", color: "#F9FAFB" },
   subtitle: { color: "#9CA3AF", marginTop: 4, marginBottom: 20 },
   statsRow: { flexDirection: "row", justifyContent: "space-between", gap: 10 },
